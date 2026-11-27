@@ -22,8 +22,8 @@ export function iniciarGrao() {
 
 // abertura: logo se desenha, nome surge, pétalas explodem e a cortina abre em círculo
 export function abertura(explodir: (x: number, y: number, n: number, f: number) => void) {
-  if (reduzMovimento.matches) return
-  try { if (sessionStorage.getItem('florescer:abertura')) return; sessionStorage.setItem('florescer:abertura', '1') } catch { /* sem storage, mostra mesmo */ }
+  if (reduzMovimento.matches) return false
+  try { if (sessionStorage.getItem('florescer:abertura')) return false; sessionStorage.setItem('florescer:abertura', '1') } catch { /* sem storage, mostra mesmo */ }
   const el = document.createElement('div')
   el.className = 'abertura'
   el.innerHTML = `<div class="abertura__miolo">${icone('tulipa', 'abertura__logo')}<p class="abertura__nome">${[...loja.nome].map((l, i) => `<span style="--i:${i}">${l}</span>`).join('')}</p><small>${loja.segmento}</small></div>`
@@ -38,6 +38,7 @@ export function abertura(explodir: (x: number, y: number, n: number, f: number) 
   }
   el.addEventListener('click', sair)
   setTimeout(sair, 2100)
+  return true
 }
 
 // botões magnéticos: puxam levemente em direção ao cursor

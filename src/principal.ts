@@ -15,6 +15,7 @@ import {
 } from './componentes/montador'
 import { animarParaSacola, htmlGavetaSacola, mudarQtd, renderSacola, tirar } from './componentes/sacola'
 import { iniciarPetalas } from './efeitos/petalas'
+import { iniciarMagia } from './efeitos/magia'
 import { abertura, centro, iniciarGrao, iniciarMagnetismo, ondaClique } from './efeitos/cinema'
 import {
   iniciarCabecalho, iniciarCarrossel, iniciarCursor, iniciarInclinacao, iniciarIndicador, iniciarParalaxe,
@@ -28,6 +29,8 @@ const app = $('#app')!
 app.innerHTML = `${htmlCabecalho()}<div id="pagina"></div>${htmlGavetaSacola()}${htmlDialogoMontador()}${htmlDialogoEntrega()}${htmlDialogoPrivacidade()}`
 const pagina = $('#pagina')!
 const petalas = iniciarPetalas($<HTMLCanvasElement>('#petalas')!)
+const magia = iniciarMagia($<HTMLCanvasElement>('#magia')!)
+let atrasoEntrada = 0.15
 
 let ocasiaoAtual: Ocasiao | undefined
 let limpezas: (() => void)[] = []
@@ -69,6 +72,12 @@ function render(url: URL, rolagem: number | 'manter' | 'topo' = 'topo') {
     marcarNav(url)
     if (r.layout === 'inicio') espionarSecoes()
     petalas.tema(r.tema as 'rosa' | 'ouro')
+    // estágios da "magia": a arte do topo vira poeira de luz e se remonta na próxima ao rolar
+    const estagios = r.layout === 'inicio'
+      ? [$('.heroi__arte .arte-viva'), $('.monte__arte'), $('.historia__arte .arte-viva')]
+      : [$('.heroi__arte .arte-viva'), $('.produto__arte')]
+    magia.montar(estagios, atrasoEntrada)
+    atrasoEntrada = 0.15
     sincronizar()
     if (url.hash && rolagem === 'topo') requestAnimationFrame(() => rolarPara(url.hash, 'auto'))
     else scrollTo({ top: rolagem === 'manter' ? antes : rolagem === 'topo' ? 0 : rolagem, behavior: 'instant' })
@@ -197,6 +206,7 @@ const acoes: Record<string, (el: HTMLElement, e: Event) => void> = {
 document.addEventListener('click', (e) => {
   const alvo = e.target as HTMLElement
   ondaClique(e)
+  if (alvo.closest('.heroi__arte, .monte__palco, .historia__arte, .produto__arte')) magia.pulso(e.clientX, e.clientY)
   if (alvo.closest('a[href*="wa.me"]')) petalas.explodir(e.clientX, e.clientY, 14, 0.8)
   if (alvo instanceof HTMLDialogElement) return fechar(alvo)
   const acao = alvo.closest<HTMLElement>('[data-acao]')
@@ -237,6 +247,6 @@ iniciarParalaxe()
 iniciarCursor()
 iniciarMagnetismo()
 iniciarGrao()
+if (abertura(petalas.explodir)) atrasoEntrada = 1.7
 render(new URL(location.href))
-abertura(petalas.explodir)
 // RNCWEB

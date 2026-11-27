@@ -109,6 +109,8 @@ export function iniciarPetalas(canvas: HTMLCanvasElement) {
   let nitidas: HTMLCanvasElement[] = [], borradas: HTMLCanvasElement[] = []
   let sombra: HTMLCanvasElement, sombraBorrada: HTMLCanvasElement, bokeh: HTMLCanvasElement, brasa: HTMLCanvasElement
   let petalas: Petala[] = [], extras: Petala[] = [], luzes: Luz[] = []
+  const rastro: { x: number; y: number; vx: number; vy: number; vida: number; tam: number }[] = []
+  let ultimoRastro = [0, 0]
   let w = 0, h = 0, dpr = 1, rodando = false, ultimo = 0, alvo = 0, qualidade = 1
   let lentos = 0, amostras = 0
   const vento = { base: 0, rajada: 0, alvoRajada: 0, proxima: 4000, mx: -999, my: -999, mvx: 0, mvy: 0 }
@@ -233,6 +235,19 @@ export function iniciarPetalas(canvas: HTMLCanvasElement) {
       ctx.globalAlpha = (l.brasa ? 0.9 : 0.1 + l.z * 0.06) * piscar
       ctx.drawImage(l.brasa ? brasa : bokeh, l.x * dpr - tam / 2, l.y * dpr - tam / 2, tam, tam)
     }
+    // rastro de faíscas do cursor: tipo pó de fada, some em ~1s
+    for (let i = rastro.length - 1; i >= 0; i--) {
+      const f = rastro[i]
+      f.vida -= dt
+      if (f.vida <= 0) { rastro.splice(i, 1); continue }
+      f.vy += 0.03 * dt
+      f.x += f.vx * dt
+      f.y += f.vy * dt
+      const v = f.vida / 60
+      const tam = f.tam * (0.4 + v * 0.6) * dpr
+      ctx.globalAlpha = Math.min(1, v * 1.4)
+      ctx.drawImage(brasa, f.x * dpr - tam / 2, f.y * dpr - tam / 2, tam, tam)
+    }
     ctx.globalCompositeOperation = 'source-over'
 
     for (const p of petalas) {
@@ -263,6 +278,13 @@ export function iniciarPetalas(canvas: HTMLCanvasElement) {
   addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return
     if (vento.mx > -900) { vento.mvx = e.clientX - vento.mx; vento.mvy = e.clientY - vento.my }
+    const dx = e.clientX - ultimoRastro[0], dy = e.clientY - ultimoRastro[1]
+    if (dx * dx + dy * dy > 90 && !reduzMovimento.matches && brasa) {
+      ultimoRastro = [e.clientX, e.clientY]
+      for (let i = 0; i < 2; i++) rastro.push({ x: e.clientX + aleat(-4, 4), y: e.clientY + aleat(-4, 4), vx: aleat(-0.6, 0.6) - dx * 0.02, vy: aleat(-0.9, 0.2), vida: aleat(35, 60), tam: aleat(8, 22) })
+      if (rastro.length > 120) rastro.splice(0, rastro.length - 120)
+      ligar()
+    }
     vento.mx = e.clientX
     vento.my = e.clientY
   }, { passive: true })

@@ -2,8 +2,8 @@
 export const loja = {
   nome: 'Florescer',
   segmento: 'Floricultura',
-  whatsapp: '5527999990000',
-  telefone: '(27) 9 9999-0000',
+  whatsapp: '5528992745086',
+  telefone: '(28) 99274-5086',
   cidade: 'Piúma',
   uf: 'ES',
   redes: {
