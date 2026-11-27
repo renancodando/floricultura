@@ -1,0 +1,195 @@
+@use 'fundacao' as *;
+
+@property --angulo { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@property --furo { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+
+// ================= ARTE VIVA =================
+.arte-viva {
+  position: relative; display: block;
+  img { position: relative; z-index: 1; display: block; width: 100%; height: auto; }
+  &__bloom {
+    position: absolute; inset: -4%; z-index: 0; pointer-events: none;
+    background: var(--img) center / contain no-repeat;
+    filter: blur(u(20)) saturate(1.5) brightness(1.35);
+    opacity: .45; will-change: opacity;
+    animation: respirar 5.5s ease-in-out infinite;
+  }
+  &__brilho {
+    position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    -webkit-mask: var(--img) center / contain no-repeat; mask: var(--img) center / contain no-repeat;
+    overflow: hidden; opacity: .7;
+    &::before {
+      content: ''; position: absolute; inset: 0 auto 0 0; width: 300%; will-change: transform;
+      background: linear-gradient(105deg, transparent 38%, rgba(255, 238, 228, .35) 47%, rgba(255, 255, 255, .8) 50%, rgba(255, 238, 228, .35) 53%, transparent 62%);
+      animation: varrer 7.5s var(--ease) 1.4s infinite;
+    }
+  }
+}
+@keyframes respirar { 50% { opacity: .85; } }
+@keyframes varrer { 0% { transform: translateX(-70%); } 40%, 100% { transform: translateX(10%); } }
+
+// herói ganha profundidade: a arte gira de leve acompanhando o mouse
+.heroi__arte { perspective: 1100px; }
+.heroi .camada > .arte-viva { rotate: y calc(var(--px) * 16deg); transition: translate .9s var(--ease), rotate 1.1s var(--ease); }
+
+.raios {
+  position: absolute; left: -35%; top: -32%; width: 170%; aspect-ratio: 1; z-index: -1; pointer-events: none;
+  background: repeating-conic-gradient(from 0deg, transparent 0deg, color-mix(in srgb, var(--acento-claro) 16%, transparent) 3deg, transparent 8deg, transparent 13deg);
+  -webkit-mask: radial-gradient(circle, #000 4%, transparent 52%); mask: radial-gradient(circle, #000 4%, transparent 52%);
+  opacity: .55; will-change: transform, opacity;
+  animation: girar-raios 80s linear infinite, pulsar-raios 6s ease-in-out infinite;
+}
+@keyframes girar-raios { to { rotate: 360deg; } }
+@keyframes pulsar-raios { 50% { opacity: .25; } }
+
+.nevoa {
+  position: absolute; left: -30%; right: -30%; bottom: -6%; height: 34%; z-index: 3; pointer-events: none;
+  background:
+    radial-gradient(40% 55% at 30% 60%, color-mix(in srgb, var(--acento-claro) 18%, transparent), transparent 70%),
+    radial-gradient(35% 50% at 72% 55%, color-mix(in srgb, var(--acento) 14%, transparent), transparent 70%);
+  filter: blur(u(16)); will-change: transform;
+  animation: deriva 16s ease-in-out infinite alternate;
+}
+@keyframes deriva { to { transform: translateX(8%) scaleY(1.15); opacity: .6; } }
+
+// ================= CINEMA =================
+#grao {
+  position: fixed; inset: -100%; z-index: 7; pointer-events: none; opacity: .55; will-change: transform;
+  animation: grao .8s steps(5) infinite;
+}
+@keyframes grao {
+  0% { transform: translate(0, 0); } 20% { transform: translate(-5%, 3%); } 40% { transform: translate(4%, -6%); }
+  60% { transform: translate(-7%, -2%); } 80% { transform: translate(6%, 5%); } 100% { transform: translate(-2%, 7%); }
+}
+body::after {
+  content: ''; position: fixed; inset: 0; z-index: 7; pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(0, 0, 0, .42) 100%);
+}
+
+.abertura {
+  position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; cursor: pointer;
+  background: radial-gradient(60% 50% at 50% 50%, color-mix(in srgb, var(--acento-esc) 30%, var(--fundo)), var(--fundo) 70%);
+  --furo: 0%;
+  -webkit-mask: radial-gradient(circle at 50% 50%, transparent var(--furo), #000 calc(var(--furo) + 8%));
+  mask: radial-gradient(circle at 50% 50%, transparent var(--furo), #000 calc(var(--furo) + 8%));
+  transition: --furo 1.1s cubic-bezier(.7, 0, .2, 1);
+  &.saindo { --furo: 140%; .abertura__miolo { scale: 1.25; opacity: 0; filter: blur(10px); } }
+  &__miolo { display: grid; justify-items: center; gap: 14px; transition: scale 1s var(--ease), opacity .7s, filter .7s; }
+  &__logo {
+    width: 84px; height: 84px; color: var(--acento-claro);
+    stroke-dasharray: 90; stroke-dashoffset: 90; stroke-width: 1.1;
+    filter: drop-shadow(0 0 14px var(--acento));
+    animation: desenhar-logo 1.5s var(--ease) .1s forwards;
+  }
+  &__nome {
+    display: flex; font: 500 52px / 1 var(--serif); color: var(--creme); letter-spacing: .02em;
+    span { opacity: 0; filter: blur(10px); translate: 0 14px; animation: letra 1s var(--ease) calc(.5s + var(--i) * 70ms) forwards; }
+  }
+  small { font: 500 11px / 1 var(--sans); letter-spacing: .5em; text-transform: uppercase; color: var(--suave); opacity: 0; animation: entra 1s var(--ease) 1.2s forwards; }
+}
+@keyframes desenhar-logo { to { stroke-dashoffset: 0; } }
+@keyframes letra { to { opacity: 1; filter: blur(0); translate: 0 0; } }
+.abrindo { overflow: hidden; }
+.abrindo #pagina { scale: 1.06; filter: blur(6px); }
+#pagina { transition: scale 1.4s var(--ease), filter 1.2s var(--ease); }
+
+.marca__icone { stroke-dasharray: 90; animation: desenhar-logo 2.4s var(--ease) both; stroke-dashoffset: 90; }
+
+// ================= BOTÕES =================
+.botao::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(60% 120% at var(--bx, 50%) 50%, color-mix(in srgb, var(--acento-claro) 30%, transparent), transparent 70%);
+}
+.botao:hover::after { opacity: 1; }
+.botao, .pilula-whats, .pilula, .produto__carrinho { transition-property: box-shadow, background-color, border-color, transform, translate; }
+.chip, .pilula, .pag, .aba { position: relative; overflow: hidden; }
+.onda {
+  position: absolute; border-radius: 50%; pointer-events: none; z-index: 0;
+  background: radial-gradient(circle, color-mix(in srgb, var(--acento-claro) 55%, transparent), transparent 62%);
+  animation: onda .7s var(--ease) forwards;
+}
+@keyframes onda { from { transform: scale(0); opacity: 1; } to { transform: scale(1); opacity: 0; } }
+
+// ================= CÚPULAS DE VIDRO =================
+.cupula {
+  -webkit-box-reflect: below u(-4) linear-gradient(transparent 70%, rgba(255, 255, 255, .16));
+  &__vidro { overflow: hidden; }
+  &__vidro::after {
+    content: ''; position: absolute; inset: 0 auto 0 0; width: 320%; pointer-events: none; will-change: transform;
+    background: linear-gradient(115deg, transparent 42%, rgba(255, 235, 242, .38) 50%, transparent 58%);
+    animation: varrer 6s var(--ease) calc(1s + var(--i, 0) * .45s) infinite;
+  }
+  &__vidro::before {
+    content: ''; position: absolute; left: 20%; right: 20%; bottom: u(4); height: 60%; pointer-events: none; opacity: 0;
+    background:
+      radial-gradient(2px 2px at 20% 80%, #fff, transparent), radial-gradient(1.5px 1.5px at 55% 60%, #ffd6e0, transparent),
+      radial-gradient(2px 2px at 80% 90%, #fff, transparent), radial-gradient(1.5px 1.5px at 40% 100%, #ffc2d2, transparent),
+      radial-gradient(1px 1px at 70% 40%, #fff, transparent);
+    filter: drop-shadow(0 0 3px var(--acento));
+  }
+  &:hover &__vidro::before { animation: subir-faiscas 1.6s ease-out infinite; }
+  &:hover &__icone { filter: drop-shadow(0 0 u(10) var(--acento)) drop-shadow(0 0 u(3) #fff); }
+}
+@keyframes subir-faiscas { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-60%); } }
+
+// ================= CARTÕES =================
+.produto {
+  &__arte { position: relative; transform: translateZ(0); transition: transform .7s var(--ease); }
+  &__info, &__preco, .botao--mini { transition: transform .7s var(--ease); }
+  &.inclinando &__arte { transform: translateZ(u(46)) scale(1.02); }
+  &.inclinando &__info { transform: translateZ(u(22)); }
+  &__arte::after {
+    content: ''; position: absolute; left: 18%; right: 18%; bottom: 2%; height: 12%; z-index: -1; border-radius: 50%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--acento) 45%, transparent), transparent);
+    filter: blur(6px); opacity: .55; transition: opacity .5s, transform .6s var(--ease);
+  }
+  &:hover &__arte::after { opacity: 1; transform: scaleX(1.25); }
+  &__reflexo {
+    position: absolute; inset: 0; pointer-events: none;
+    -webkit-mask: var(--img) center / contain no-repeat; mask: var(--img) center / contain no-repeat;
+    overflow: hidden; opacity: 0;
+    &::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 300%; transform: translateX(-70%); background: linear-gradient(105deg, transparent 38%, rgba(255, 245, 235, .6) 50%, transparent 62%); }
+  }
+  &:hover &__reflexo { opacity: 1; &::before { animation: varrer 1.3s var(--ease) forwards; } }
+  &__borda {
+    position: absolute; inset: -1px; z-index: 3; border-radius: inherit; padding: 1.5px; pointer-events: none; opacity: 0;
+    background: conic-gradient(from var(--angulo), transparent 0 62%, var(--acento-claro) 76%, #fff 80%, var(--acento) 84%, transparent 96%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    transition: opacity .5s; animation: girar-borda 3.2s linear infinite paused;
+  }
+  &:hover &__borda { opacity: 1; animation-play-state: running; }
+}
+@keyframes girar-borda { to { --angulo: 360deg; } }
+
+// ================= ANIMAÇÕES LIGADAS À ROLAGEM =================
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 861px) {
+    .heroi .heroi__texto { animation: sai-heroi linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }
+    .heroi .camada { animation: afunda-arte linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
+    .decor { animation: paralaxe-decor linear both; animation-timeline: view(); }
+    .titulo-secao, .cabeca-secao, .titulo-depo, .mais-ocasioes > .conteiner > h2 {
+      animation: aproxima linear both; animation-timeline: view(); animation-range: entry 0% cover 38%;
+    }
+    .cupulas li { animation: sobe-cupula linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+  }
+}
+@keyframes sai-heroi { to { opacity: 0; transform: translateY(-50px); filter: blur(5px); } }
+@keyframes afunda-arte { to { transform: translateY(60px) scale(.9); opacity: .25; } }
+@keyframes paralaxe-decor { from { transform: translateY(-5%); } to { transform: translateY(5%); } }
+@keyframes aproxima { from { scale: .88; opacity: .3; } to { scale: 1; opacity: 1; } }
+@keyframes sobe-cupula { from { transform: translateY(40px) scale(.9); } to { transform: none; } }
+
+@media (max-width: $movel) {
+  #grao { opacity: .35; }
+  .raios { opacity: .35; }
+}
+// RNCWEB
+
+// modo leve: corta o que mais custa em GPU fraca, mantém a cara do site
+.leve {
+  #grao, .raios, .nevoa { display: none; }
+  .arte-viva__bloom { animation: none; }
+  .orbita ellipse { filter: none; }
+  .titulo-serif em, .titulo-ouro { animation: none; }
+}

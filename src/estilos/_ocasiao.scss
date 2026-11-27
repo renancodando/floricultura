@@ -120,7 +120,7 @@
 
 // ================= CARTÕES =================
 .produto {
-  position: relative; overflow: hidden;
+  position: relative; transform-style: preserve-3d;
   &__brilho {
     position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity .4s;
     background: radial-gradient(circle at var(--mx, 50%) var(--my, 0%), rgba(255, 225, 175, .16), transparent 48%);

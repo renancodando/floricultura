@@ -15,8 +15,8 @@ export const pedirWhats = (p: Produto) => linkWhats(`Olá! Quero pedir o buquê 
 
 export const cartaoVitrine = (p: Produto, i: number) => `
   <article class="produto produto--vitrine" data-revelar data-inclinar style="--i:${i % 3}">
-    <div class="produto__brilho" aria-hidden="true"></div>
-    <div class="produto__arte">${imagem(p, 304, 304, i)}</div>
+    <div class="produto__brilho" aria-hidden="true"></div><span class="produto__borda" aria-hidden="true"></span>
+    <div class="produto__arte" style="--img:url(${img[p.imagem]})">${imagem(p, 304, 304, i)}<span class="produto__reflexo" aria-hidden="true"></span></div>
     <div class="produto__info">
       <h3 class="produto__nome">${esc(p.nome)}</h3>
       <p class="produto__desc">${esc(p.descricao)}</p>
@@ -29,8 +29,8 @@ export const cartaoVitrine = (p: Produto, i: number) => `
 
 export const cartaoCatalogo = (p: Produto, i: number) => `
   <article class="produto produto--catalogo" data-revelar data-inclinar style="--i:${i % 4}">
-    <div class="produto__brilho" aria-hidden="true"></div>
-    <div class="produto__arte">${imagem(p, 372, i % 8 < 4 ? 280 : 256, i)}</div>
+    <div class="produto__brilho" aria-hidden="true"></div><span class="produto__borda" aria-hidden="true"></span>
+    <div class="produto__arte" style="--img:url(${img[p.imagem]})">${imagem(p, 372, i % 8 < 4 ? 280 : 256, i)}<span class="produto__reflexo" aria-hidden="true"></span></div>
     <div class="produto__info">
       <h3 class="produto__nome">${esc(p.nome)}</h3>
       <p class="produto__desc">${esc(p.descricao)}</p>

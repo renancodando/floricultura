@@ -5,7 +5,7 @@ import { daOcasiao, type Produto } from '../dados/produtos'
 import { cartaoCatalogo, cartaoVitrine } from '../componentes/cartoes'
 import { htmlRodape } from '../componentes/estrutura'
 import { icone, linkWhats } from '../util/util'
-import { decor, orbita } from './inicio'
+import { decor, orbita, palco } from './inicio'
 
 const POR_PAGINA = 8
 
@@ -29,7 +29,7 @@ const escala = (titulo: string, cabe: number) => `style="--escala:${Math.min(1, 
 
 const arte = (o: Ocasiao, classe: string) => `
   <div class="heroi__arte ${classe} arte--${o.heroi.imagem} camada" style="--prof:1">
-    <img class="arte flutua" src="${img[o.heroi.imagem]}" alt="" fetchpriority="high" />
+    ${palco(img[o.heroi.imagem], '', 'fetchpriority="high"')}
     ${orbita('orbita--ouro')}
   </div>`
 

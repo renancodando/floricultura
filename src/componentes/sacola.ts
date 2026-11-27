@@ -80,6 +80,7 @@ export function animarParaSacola(origem: HTMLElement, depois: () => void) {
 }
 
 function pulsar() {
+  document.dispatchEvent(new CustomEvent('sacola:pousou'))
   $('.botao-sacola')?.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.35) rotate(-8deg)' }, { transform: 'scale(1)' }], { duration: 480, easing: 'cubic-bezier(.3,1.6,.5,1)' })
 }
 // RNCWEB

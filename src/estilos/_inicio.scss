@@ -1,7 +1,7 @@
 @use 'fundacao' as *;
 
 // parallax: só `translate`, pra não brigar com a animação de flutuar que usa `transform`
-.camada > img, .camada > .orbita {
+.camada > .arte-viva, .camada > .orbita {
   translate: calc(var(--px) * 22px * var(--prof, 1)) calc(var(--py) * 14px * var(--prof, 1) + var(--rol) * .1px * var(--prof, 1));
   transition: translate .9s var(--ease);
 }
@@ -107,7 +107,7 @@
   .botao { margin-top: u(20); --altura: #{u(31)}; }
 }
 .monte__palco { position: absolute; left: u(343); top: u(-4); width: u(235); }
-.monte__arte { width: 100%; height: auto; transition: filter .8s var(--ease); }
+.monte__arte { width: 100%; transition: filter .8s var(--ease); }
 .monte__arte.arco-iris { animation: flutuar 8s ease-in-out infinite, arco-iris 6s linear infinite; }
 @keyframes arco-iris { to { filter: hue-rotate(360deg); } }
 
@@ -140,7 +140,7 @@
 
 // ================= HISTÓRIA =================
 .historia { height: u(157); }
-.historia__arte { position: absolute; left: 0; top: 0; width: u(255); height: auto; }
+.historia__arte { position: absolute; left: 0; top: 0; width: u(255); }
 .historia__texto {
   position: absolute; left: u(295); top: u(15); width: u(232);
   h2 { margin-top: u(6); font-size: t(24, 26); }

@@ -3,6 +3,15 @@
 // texto nunca fica ilegível: no mínimo $min px
 @function t($n, $min) { @return max(calc(#{$min}px * var(--piso)), calc(#{$n} * var(--u))); }
 
+// o circunflexo da Cormorant é alto e pontudo; só â ê ô vêm da EB Garamond, ajustada pro mesmo olho
+@each $estilo in normal, italic {
+  @font-face {
+    font-family: 'Acentos'; font-style: $estilo; font-weight: 400 700; font-display: swap; size-adjust: 90%;
+    src: url('../../node_modules/@fontsource/eb-garamond/files/eb-garamond-latin-400-#{$estilo}.woff2') format('woff2');
+    unicode-range: U+00C2, U+00CA, U+00D4, U+00E2, U+00EA, U+00F4;
+  }
+}
+
 $movel: 860px;
 $celular: 560px;
 
@@ -11,7 +20,7 @@ $celular: 560px;
   // no desktop o mockup manda (piso 0); no móvel o texto ganha tamanho mínimo legível
   --piso: 0;
   @media (max-width: $movel) { --piso: 1; }
-  --serif: 'Cormorant Garamond', 'Cormorant', Georgia, serif;
+  --serif: 'Acentos', 'Cormorant Garamond', Georgia, serif;
   --sans: 'Montserrat Variable', 'Montserrat', system-ui, sans-serif;
   --creme: #f6ebe6;
   --texto: #e6d6d2;

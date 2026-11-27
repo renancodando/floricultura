@@ -15,6 +15,18 @@ export const orbita = (classe = '') => `
     <ellipse cx="200" cy="100" rx="190" ry="62" fill="none" stroke="url(#g-orbita${classe})" stroke-width="1.6" pathLength="100" stroke-dasharray="26 74"/>
   </svg>`
 
+// arte "viva": bloom pulsando por trás, reflexo varrendo só onde tem pixel (máscara = a própria imagem)
+export const arteViva = (src: string, alt: string, classe = '', extra = '') => `
+  <div class="arte-viva ${classe}" style="--img:url(${src})">
+    <span class="arte-viva__bloom" aria-hidden="true"></span>
+    <img class="arte" src="${src}" alt="${alt}" ${extra} />
+    <span class="arte-viva__brilho" aria-hidden="true"></span>
+  </div>`
+
+export const palco = (src: string, alt: string, extra = '') => `
+  <span class="raios" aria-hidden="true"></span><span class="nevoa" aria-hidden="true"></span>
+  ${arteViva(src, alt, 'flutua', extra)}`
+
 const destaques = [['broto', 'Flores sempre frescas'], ['diamante', 'Arranjos exclusivos'], ['caminhao', 'Entrega com cuidado'], ['coracao', 'Atendimento humanizado']]
 
 const depoimentos = [
@@ -37,7 +49,7 @@ export const htmlInicio = () => `
         <a class="botao botao--contorno entra" style="--d:.5s" href="${linkWhats(`Olá, ${loja.nome}! Gostaria de fazer um pedido 💐`)}" target="_blank" rel="noopener">${icone('whatsapp')} Fale conosco ${icone('seta')}</a>
       </div>
       <div class="heroi__arte heroi__arte--inicio camada" style="--prof:1">
-        <img class="arte flutua" src="${img['cupula-rosa']}" alt="Rosa encantada em cúpula de vidro" width="660" height="630" fetchpriority="high" />
+        ${palco(img['cupula-rosa'], 'Rosa encantada em cúpula de vidro', 'width="660" height="630" fetchpriority="high"')}
         ${orbita()}
       </div>
       <a href="#destaques" class="rolar" aria-label="Rolar para baixo">${icone('rato')}<span></span></a>
@@ -74,7 +86,7 @@ export const htmlInicio = () => `
           <button class="botao botao--contorno" data-acao="montar">Personalizar agora ${icone('seta')}</button>
         </div>
         <div class="monte__palco camada" style="--prof:.5">
-          <img class="monte__arte flutua flutua--lento" src="${img['buque-rosa']}" alt="Buquê de rosa iluminado" width="470" height="436" loading="lazy" />
+          ${arteViva(img['buque-rosa'], 'Buquê de rosa iluminado', 'monte__arte flutua flutua--lento', 'width="470" height="436" loading="lazy"')}
         </div>
         ${htmlPainelHome()}
       </div>
@@ -84,7 +96,7 @@ export const htmlInicio = () => `
   <section class="historia" id="sobre">
     ${decor('inicio-historia')}
     <div class="conteiner">
-      <img class="historia__arte balanca" src="${img['tulipa-rosa']}" alt="" width="510" height="306" loading="lazy" data-revelar />
+      <div class="historia__arte" data-revelar>${arteViva(img['tulipa-rosa'], '', 'balanca', 'width="510" height="306" loading="lazy"')}</div>
       <div class="historia__texto" data-revelar>
         <p class="selo-texto">Sobre a ${loja.nome}</p>
         <h2 class="titulo-serif">Nossa história</h2>

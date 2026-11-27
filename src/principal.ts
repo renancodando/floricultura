@@ -15,6 +15,7 @@ import {
 } from './componentes/montador'
 import { animarParaSacola, htmlGavetaSacola, mudarQtd, renderSacola, tirar } from './componentes/sacola'
 import { iniciarPetalas } from './efeitos/petalas'
+import { abertura, centro, iniciarGrao, iniciarMagnetismo, ondaClique } from './efeitos/cinema'
 import {
   iniciarCabecalho, iniciarCarrossel, iniciarCursor, iniciarInclinacao, iniciarIndicador, iniciarParalaxe,
   posicionarIndicador, revelar,
@@ -33,6 +34,10 @@ let limpezas: (() => void)[] = []
 let espiao: IntersectionObserver | undefined
 
 history.scrollRestoration = 'manual'
+
+// aparelho modesto já começa no modo leve; o motor de pétalas também liga ele se o FPS cair
+const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } }
+if ((nav.deviceMemory ?? 8) <= 3 || navigator.hardwareConcurrency <= 3 || nav.connection?.saveData) document.documentElement.classList.add('leve')
 
 function resolver(url: URL) {
   const caminho = url.pathname.replace(/\/+$/, '') || '/'
@@ -175,7 +180,7 @@ const acoes: Record<string, (el: HTMLElement, e: Event) => void> = {
     const ativo = alternarFavorito(el.dataset.id!)
     el.classList.toggle('ativo', ativo)
     el.setAttribute('aria-pressed', String(ativo))
-    if (ativo) explodirCoracao(el)
+    if (ativo) explodirCoracao(el), petalas.explodir(...centro(el), 8, 0.55)
   },
   adicionar: (el) => {
     const p = porId.get(el.dataset.id!)
@@ -191,6 +196,8 @@ const acoes: Record<string, (el: HTMLElement, e: Event) => void> = {
 
 document.addEventListener('click', (e) => {
   const alvo = e.target as HTMLElement
+  ondaClique(e)
+  if (alvo.closest('a[href*="wa.me"]')) petalas.explodir(e.clientX, e.clientY, 14, 0.8)
   if (alvo instanceof HTMLDialogElement) return fechar(alvo)
   const acao = alvo.closest<HTMLElement>('[data-acao]')
   if (acao && acoes[acao.dataset.acao!]) return acoes[acao.dataset.acao!](acao, e)
@@ -219,6 +226,8 @@ document.addEventListener('cancel', (e) => {
   fechar(e.target)
 }, true)
 
+document.addEventListener('sacola:pousou', () => petalas.explodir(...centro($('.botao-sacola')!), 10, 0.6))
+
 assinar(renderSacola)
 renderSacola()
 iniciarCabecalho()
@@ -226,5 +235,8 @@ iniciarIndicador()
 iniciarInclinacao()
 iniciarParalaxe()
 iniciarCursor()
+iniciarMagnetismo()
+iniciarGrao()
 render(new URL(location.href))
+abertura(petalas.explodir)
 // RNCWEB
