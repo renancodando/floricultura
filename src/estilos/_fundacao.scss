@@ -1,0 +1,124 @@
+// RNCWEB — 1u = 1px do mockup (1024 de largura). Escala até 1.5x e trava; abaixo de 860 entra o layout móvel.
+@function u($n) { @return calc(#{$n} * var(--u)); }
+// texto nunca fica ilegível: no mínimo $min px
+@function t($n, $min) { @return max(calc(#{$min}px * var(--piso)), calc(#{$n} * var(--u))); }
+
+$movel: 860px;
+$celular: 560px;
+
+:root {
+  --u: clamp(0.72px, calc(100vw / 1024), 1.5px);
+  // no desktop o mockup manda (piso 0); no móvel o texto ganha tamanho mínimo legível
+  --piso: 0;
+  @media (max-width: $movel) { --piso: 1; }
+  --serif: 'Cormorant Garamond', 'Cormorant', Georgia, serif;
+  --sans: 'Montserrat Variable', 'Montserrat', system-ui, sans-serif;
+  --creme: #f6ebe6;
+  --texto: #e6d6d2;
+  --suave: #c7b0ae;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --mola: cubic-bezier(.3, 1.5, .5, 1);
+  --px: 0;
+  --py: 0;
+  --rol: 0;
+  color-scheme: dark;
+}
+
+[data-tema='rosa'] {
+  --fundo: #1b080c;
+  --acento: #ff6f93;
+  --acento-claro: #ffb3c5;
+  --acento-esc: #c42a52;
+  --borda: rgba(255, 128, 157, .62);
+  --borda-suave: rgba(255, 150, 175, .14);
+  --brilho: rgba(255, 86, 128, .5);
+  --titulo: var(--creme);
+}
+
+[data-tema='ouro'] {
+  --fundo: #070403;
+  --acento: #e6b46a;
+  --acento-claro: #fadfa8;
+  --acento-esc: #a8732f;
+  --borda: rgba(230, 180, 106, .58);
+  --borda-suave: rgba(230, 180, 106, .2);
+  --brilho: rgba(232, 160, 80, .38);
+  --carmim: #a4121f;
+  --titulo: var(--acento);
+  --texto: #ecdfcc;
+  --suave: #c4b39b;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: u(70); }
+
+body {
+  min-height: 100dvh;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 400 t(12, 14) / 1.45 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  transition: background-color .6s var(--ease);
+}
+
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; background: none; border: 0; }
+button { cursor: pointer; }
+ul, ol { list-style: none; }
+:focus-visible { outline: 2px solid var(--acento-claro); outline-offset: 3px; border-radius: 6px; }
+::selection { background: var(--acento-esc); color: #fff; }
+
+.icone { width: 1em; height: 1em; flex: none; }
+
+.sr, .sr-foco:not(:focus-visible) {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+.pular {
+  position: fixed; left: 16px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 99px;
+  background: var(--acento); color: #1a0508; font-weight: 600; transition: top .2s;
+  &:focus { top: 12px; }
+}
+
+.conteiner { position: relative; z-index: 1; width: min(100%, u(1024)); margin-inline: auto; }
+
+.pagina {
+  position: relative;
+  background: var(--fundo-pagina) center top / 100% 100% no-repeat, var(--fundo);
+  overflow-x: clip;
+  view-transition-name: pagina;
+}
+.pagina--inicio { --fundo-pagina: url('../assets/img/fundo-inicio.webp'); }
+.pagina--vitrine, .pagina--404 { --fundo-pagina: url('../assets/img/fundo-romance.webp'); }
+.pagina--catalogo { --fundo-pagina: url('../assets/img/fundo-aniversario.webp'); }
+
+section { position: relative; }
+
+.decor {
+  position: absolute; top: 0; left: 50%; z-index: 0;
+  width: u(1024); max-width: none; height: auto;
+  translate: -50% 0;
+  pointer-events: none; user-select: none;
+  @media (max-width: $movel) { width: max(100vw, 760px); opacity: .85; }
+}
+
+#petalas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; }
+
+#brilho-cursor {
+  position: fixed; left: -160px; top: -160px; width: 320px; height: 320px; z-index: 5; pointer-events: none;
+  border-radius: 50%; background: radial-gradient(circle, var(--brilho), transparent 65%);
+  opacity: 0; mix-blend-mode: screen; transition: opacity .5s;
+  &.ativo { opacity: .32; }
+}
+
+::view-transition-old(pagina) { animation: .32s var(--ease) both sai-pagina; }
+::view-transition-new(pagina) { animation: .55s var(--ease) both entra-pagina; }
+@keyframes sai-pagina { to { opacity: 0; filter: blur(6px); transform: scale(.985); } }
+@keyframes entra-pagina { from { opacity: 0; filter: blur(8px); transform: translateY(18px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
