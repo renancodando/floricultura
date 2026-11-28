@@ -12,10 +12,32 @@ export const htmlGavetaSacola = () => `
     <ul class="gaveta__lista" data-lista-sacola></ul>
     <div class="gaveta__rodape">
       <p class="gaveta__total"><span>Subtotal</span><strong data-total-sacola>R$ 0,00</strong></p>
-      <p class="gaveta__nota">${icone('caminhao')} Taxa de entrega calculada pelo CEP no WhatsApp.</p>
-      <a class="botao botao--cheio botao--largo" data-finalizar href="#" target="_blank" rel="noopener">${icone('whatsapp')} Finalizar pelo WhatsApp ${icone('seta')}</a>
+      <p class="gaveta__nota">${icone('caminhao')} Frete confirmado pela floricultura antes do pagamento.</p>
+      <button type="button" class="botao botao--cheio botao--largo" data-finalizar>Finalizar pedido ${icone('seta')}</button>
       <button class="botao-texto" data-acao="fechar">Continuar escolhendo</button>
     </div>
+  </dialog>
+  <dialog id="checkout" aria-labelledby="checkout-titulo" style="width:min(94vw,640px);max-height:90dvh;overflow:auto;padding:clamp(16px,4vw,32px);background:#241216;color:#fff;border:1px solid #a77b68;border-radius:16px;">
+    <form id="pedido-form" style="display:grid;gap:16px">
+      <h2 id="checkout-titulo" class="titulo-serif">Finalizar pedido</h2>
+      <div data-resumo-pedido></div>
+      ${campo("Mensagem do cartão","cartao",false,"textarea")}
+      <h3>Quem paga</h3>
+      ${campo("Nome","pagador")}${campo("WhatsApp","whatsapp",true,"tel")}${campo("CPF (opcional)","cpf",false)}
+      <h3>Entrega</h3>
+      ${campo("Data","data",true,"date")}
+      <label>Período<select name="periodo" required style="${estiloCampo}"><option>Manhã</option><option>Tarde</option><option>A combinar</option></select></label>
+      <h3>Quem recebe</h3>
+      ${campo("Nome","recebedor")}${campo("Telefone","telefone",true,"tel")}
+      <h3>Endereço</h3>
+      ${campo("Cidade / região","regiao")}${campo("CEP","cep")}${campo("Endereço completo, número e complemento","endereco",true,"textarea")}${campo("Observações","observacao",false,"textarea")}
+      <label>Pagamento preferido<select name="pagamento" style="${estiloCampo}"><option>Pix</option><option>Cartão (a confirmar)</option><option>Dinheiro (a confirmar)</option></select></label>
+      <label><input type="checkbox" required> Estou ciente de que flores, cores e itens podem variar conforme estação e estoque.</label>
+      <label><input type="checkbox" required> Concordo em enviar estes dados à floricultura pelo WhatsApp para atendimento do pedido.</label>
+      <p>O frete e a disponibilidade serão confirmados pela loja. Nenhum pagamento é realizado neste site.</p>
+      <button class="botao botao--cheio botao--largo" type="submit">Solicitar pagamento pelo WhatsApp</button>
+      <button type="button" class="botao-texto" data-voltar-pedido>Voltar à sacola</button>
+    </form>
   </dialog>`
 
 export function renderSacola() {
@@ -45,10 +67,9 @@ export function renderSacola() {
       </li>`).join('')
     : `<li class="sacola-vazia">${icone('flor')}<p>Sua sacola ainda está sem flores.</p><a href="/ocasioes" data-link class="botao botao--contorno">Ver buquês ${icone('seta')}</a></li>`
   $('[data-total-sacola]')!.textContent = reais(totalValor())
-  const fim = $<HTMLAnchorElement>('[data-finalizar]')!
+  const fim = $<HTMLButtonElement>('[data-finalizar]')!
+  fim.disabled = n === 0
   fim.classList.toggle('desativado', n === 0)
-  fim.href = linkWhats(`Olá, ${loja.nome}! Quero fazer este pedido 💐\n\n${estado.carrinho
-    .map((i) => `• ${i.qtd}x ${i.nome}${i.detalhes ? ` (${i.detalhes})` : ''} — ${reais(i.preco * i.qtd)}`).join('\n')}\n\nSubtotal: ${reais(totalValor())}`)
 }
 
 export const mudarQtd = (chave: string, delta: number) => alterarQtd(chave, delta)
@@ -84,3 +105,48 @@ function pulsar() {
   $('.botao-sacola')?.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.35) rotate(-8deg)' }, { transform: 'scale(1)' }], { duration: 480, easing: 'cubic-bezier(.3,1.6,.5,1)' })
 }
 // RNCWEB
+
+const estiloCampo = 'display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px;border:1px solid #a77b68;border-radius:8px;background:#321d22;color:#fff;font:inherit;color-scheme:dark'
+function campo(label: string, nome: string, obrigatorio = true, tipo = 'text') {
+  const attrs = `name="${nome}" ${obrigatorio ? 'required' : ''} style="${estiloCampo}"`
+  return `<label>${label}${tipo === 'textarea' ? `<textarea ${attrs} rows="3" maxlength="500"></textarea>` : `<input ${attrs} type="${tipo}" ${tipo === 'date' ? '' : 'maxlength="120"'}></label>`}`
+}
+document.addEventListener('click', (e) => {
+  const el = e.target as HTMLElement
+  if (el.closest('[data-finalizar]') && totalItens()) {
+    $<HTMLDialogElement>('#sacola')?.close()
+    $('[data-resumo-pedido]')!.textContent = `Produtos: ${reais(totalValor())} · Frete a confirmar`
+    const data = $<HTMLInputElement>('#pedido-form [name="data"]')!
+    const hoje = new Date()
+    data.min = `${hoje.getFullYear()}-${String(hoje.getMonth()+1).padStart(2,'0')}-${String(hoje.getDate()).padStart(2,'0')}`
+    $<HTMLDialogElement>('#checkout')?.showModal()
+  }
+  if (el.closest('[data-voltar-pedido]')) {
+    $<HTMLDialogElement>('#checkout')?.close()
+    $<HTMLDialogElement>('#sacola')?.showModal()
+  }
+})
+document.addEventListener('submit', (e) => {
+  const form = e.target as HTMLFormElement
+  if (form.id !== 'pedido-form') return
+  e.preventDefault()
+  if (!totalItens() || !form.reportValidity()) return
+  const dados = new FormData(form)
+  const v = (k: string) => String(dados.get(k) ?? '').trim() || 'Não informado'
+  const id = Date.now().toString(36).toUpperCase()
+  const mensagem = [
+    `Olá, ${loja.nome}! Quero fazer um pedido pelo site:`,
+    `*Pedido #${id}*`, '',
+    ...estado.carrinho.map(i => `• ${i.qtd}x ${i.nome} (${reais(i.preco*i.qtd)})${i.detalhes ? ' — '+i.detalhes : ''}`),
+    `Produtos: ${reais(totalValor())}`, `Frete (${v('regiao')}): a confirmar`,
+    '_Ciente: flores, cores e itens podem variar conforme a estação e o estoque._',
+    `*Subtotal: ${reais(totalValor())} + frete a confirmar*`, `Pagamento: ${v('pagamento')}`, '',
+    `Mensagem do cartão: "${v('cartao')}"`, '', '*Quem paga*',
+    `Nome: ${v('pagador')}`, `WhatsApp: ${v('whatsapp')}`, ...(dados.get('cpf') ? [`CPF: ${v('cpf')}`] : []), '',
+    '*Entrega*', `${v('data').split('-').reverse().join('/')}, ${v('periodo')}`, '',
+    '*Quem recebe*', `Nome: ${v('recebedor')}`, `Telefone: ${v('telefone')}`, '',
+    '*Endereço*', `Região: ${v('regiao')}`, `CEP: ${v('cep')}`, v('endereco'), '',
+    `Observação: ${v('observacao')}`, '', 'Pode confirmar a disponibilidade, o frete e me passar os dados para o pagamento?'
+  ].join('\n')
+  window.location.href = linkWhats(mensagem)
+})
