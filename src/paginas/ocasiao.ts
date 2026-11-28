@@ -1,10 +1,9 @@
 import { img } from '../dados/imagens'
-import { loja } from '../dados/loja'
 import { abasVitrine, ocasioes, outrasOcasioes, type Ocasiao } from '../dados/ocasioes'
 import { daOcasiao, type Produto } from '../dados/produtos'
 import { cartaoCatalogo, cartaoVitrine } from '../componentes/cartoes'
 import { htmlRodape } from '../componentes/estrutura'
-import { icone, linkWhats } from '../util/util'
+import { icone } from '../util/util'
 import { decor, orbita, palco } from './inicio'
 
 const POR_PAGINA = 8
@@ -21,8 +20,6 @@ const ordens: Record<string, [string, (a: Produto, b: Produto) => number]> = {
   'maior-preco': ['Maior preço', (a, b) => b.preco - a.preco],
   nome: ['Nome (A–Z)', (a, b) => a.nome.localeCompare(b.nome, 'pt-BR')],
 }
-
-const whats = (o: Ocasiao) => linkWhats(`Olá, ${loja.nome}! Quero um buquê para ${o.slug === 'todos' ? 'presentear' : o.nome.toLowerCase()} 💐`)
 
 // títulos longos encolhem pra caber numa linha, igual ao respiro do mockup
 const escala = (titulo: string, cabe: number) => `style="--escala:${Math.min(1, cabe / titulo.length).toFixed(3)}"`
@@ -43,7 +40,7 @@ function heroiVitrine(o: Ocasiao) {
         ${ornamentoCoracao}
         <p class="heroi__frase entra" style="--d:.3s">${o.heroi.frase}</p>
         <p class="heroi__desc entra" style="--d:.42s">${o.heroi.texto}</p>
-        <a class="botao botao--ouro entra" style="--d:.55s" href="${whats(o)}" target="_blank" rel="noopener">${icone('whatsapp')} Fale no WhatsApp ${icone('seta')}</a>
+        <a class="botao botao--ouro entra" style="--d:.55s" href="#produtos" data-rolar>${icone('sacola')} Escolher um buquê ${icone('seta')}</a>
       </div>
       ${arte(o, 'heroi__arte--vitrine')}
     </div>
