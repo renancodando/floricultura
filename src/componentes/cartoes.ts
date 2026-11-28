@@ -22,9 +22,8 @@ export const cartaoVitrine = (p: Produto, i: number) => `
       <p class="produto__desc">${esc(p.descricao)}</p>
     </div>
     <p class="produto__preco"><small>R$</small>${moeda(p.preco)}</p>
-    <a class="botao botao--mini" href="${pedirWhats(p)}" target="_blank" rel="noopener">${icone('whatsapp')} Pedir no WhatsApp ${icone('seta')}</a>
+    <button type="button" class="botao botao--mini" data-acao="adicionar" data-id="${p.id}">${icone('sacola')} Adicionar ao carrinho ${icone('seta')}</button>
     ${favorito(p)}
-    <button class="produto__add sr-foco" data-acao="adicionar" data-id="${p.id}" aria-label="Adicionar ${esc(p.nome)} à sacola">${icone('sacola')}</button>
   </article>`
 
 export const cartaoCatalogo = (p: Produto, i: number) => `
@@ -36,7 +35,7 @@ export const cartaoCatalogo = (p: Produto, i: number) => `
       <p class="produto__desc">${esc(p.descricao)}</p>
       <p class="produto__preco">R$ ${moeda(p.preco)}</p>
     </div>
-    <button class="produto__carrinho" data-acao="adicionar" data-id="${p.id}" aria-label="Adicionar ${esc(p.nome)} à sacola">${icone('carrinho')}</button>
+    <button type="button" title="Adicionar ao carrinho" class="produto__carrinho" data-acao="adicionar" data-id="${p.id}" aria-label="Adicionar ${esc(p.nome)} à sacola">${icone('carrinho')}</button>
     ${favorito(p)}
   </article>`
 // RNCWEB
