@@ -14,7 +14,7 @@ export const htmlDialogoEntrega = () => `
         <input id="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9" />
       </label>
       <div class="entrega-modal__resultado" aria-live="polite" data-resultado-cep></div>
-      <p class="entrega-modal__cidades">Atendemos: ${Object.keys(loja.entregas).join(' · ')}</p>
+      <p class="entrega-modal__cidades">Consulta ilustrativa de entrega — site demonstrativo.</p>
     </div>
   </dialog>`
 
@@ -36,8 +36,8 @@ export function mascararCep(input: HTMLInputElement) {
       const lugar = esc([c.bairro, `${c.localidade}/${c.uf}`].filter(Boolean).join(', '))
       saida.innerHTML = taxa !== undefined
         ? `<p class="ok">${icone('confere')} Entregamos em <strong>${lugar}</strong>!<br>Taxa: <strong>${taxa ? reais(taxa) : 'grátis'}</strong> · entrega no mesmo dia para pedidos até 15h.</p>`
-        : `<p class="aviso">Ainda não temos rota fixa para <strong>${lugar}</strong>, mas chama a gente que damos um jeito.</p>
-           <a class="botao botao--contorno" target="_blank" rel="noopener" href="${linkWhats(`Olá! Vocês entregam no CEP ${input.value}?`)}">${icone('whatsapp')} Perguntar no WhatsApp</a>`
+        : `<p class="aviso">CEP localizado: <strong>${lugar}</strong>. As rotas de entrega são configuradas para cada floricultura.</p>
+           <a class="botao botao--contorno" target="_blank" rel="noopener" href="${linkWhats(`Olá, RNCWEB! Gostaria de conhecer a consulta de entrega do demonstrativo.`)}">${icone('whatsapp')} Perguntar no WhatsApp</a>`
     })
     .catch((e) => { if (e.name !== 'AbortError') saida.innerHTML = `<p class="aviso">Sem conexão agora. Tenta de novo em instantes.</p>` })
 }

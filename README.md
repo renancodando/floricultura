@@ -1,6 +1,6 @@
-# Florescer Floricultura
+# RNCWEB — Demonstrativo de floricultura
 
-Site da Florescer: buquês por ocasião, montador de buquê, sacola com pedido pelo WhatsApp e consulta de entrega por CEP.
+Modelo demonstrativo da RNCWEB: buquês por ocasião, montador de buquê, sacola com pedido pelo WhatsApp e consulta de entrega por CEP.
 
 ## Rodando
 

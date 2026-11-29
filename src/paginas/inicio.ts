@@ -46,7 +46,7 @@ export const htmlInicio = () => `
       <div class="heroi__texto">
         <h1 class="titulo-serif heroi__titulo"><span class="linha-revela">Mais que flores,</span><em class="linha-revela">sentimentos.</em></h1>
         <p class="heroi__desc entra" style="--d:.35s">Arranjos exclusivos, feitos para transformar momentos em lembranças inesquecíveis.</p>
-        <a class="botao botao--contorno entra" style="--d:.5s" href="${linkWhats(`Olá, ${loja.nome}! Gostaria de fazer um pedido 💐`)}" target="_blank" rel="noopener">${icone('whatsapp')} Fale conosco ${icone('seta')}</a>
+        <a class="botao botao--contorno entra" style="--d:.5s" href="${linkWhats(`Olá, ${loja.nome}! Gostaria de conhecer este modelo de site para floriculturas.`)}" target="_blank" rel="noopener">${icone('whatsapp')} Fale conosco ${icone('seta')}</a>
       </div>
       <div class="heroi__arte heroi__arte--inicio camada" style="--prof:1">
         ${palco(img['cupula-rosa'], 'Rosa encantada em cúpula de vidro', 'width="660" height="630" fetchpriority="high"')}
@@ -99,8 +99,8 @@ export const htmlInicio = () => `
       <div class="historia__arte" data-revelar>${arteViva(img['tulipa-rosa'], '', 'balanca', 'width="510" height="306" loading="lazy"')}</div>
       <div class="historia__texto" data-revelar>
         <p class="selo-texto">Sobre a ${loja.nome}</p>
-        <h2 class="titulo-serif">Nossa história</h2>
-        <p>A ${loja.nome} nasceu do desejo de levar mais carinho, beleza e significado aos momentos das pessoas. Aqui, cada arranjo é preparado com dedicação, atenção aos detalhes e muito amor.</p>
+        <h2 class="titulo-serif">Sobre o demonstrativo</h2>
+        <p>A RNCWEB desenvolve experiências digitais para empresas. Este modelo demonstra como uma floricultura pode apresentar seus buquês, personalizar arranjos e receber pedidos pelo WhatsApp.</p>
       </div>
       <ul class="historia__valores">
         ${[['selo', 'Qualidade e<br>cuidado'], ['folha', 'Beleza em<br>cada detalhe'], ['pessoas', 'Clientes<br>que confiam']]
@@ -117,7 +117,7 @@ export const htmlInicio = () => `
         <div><h2>Entregamos na sua região</h2><p>Mais praticidade, segurança e pontualidade.</p></div>
         <button class="botao botao--contorno botao--fino" data-acao="entrega">${icone('pino')} Consultar entrega ${icone('seta')}</button>
       </div>
-      <h2 class="titulo-serif titulo-depo" data-revelar>O que <em>nossos clientes</em> dizem</h2>
+      <h2 class="titulo-serif titulo-depo" data-revelar>Exemplos de <em>depoimentos</em></h2>
       <div class="carrossel" data-carrossel>
         <ul class="carrossel__trilho" tabindex="0" aria-label="Depoimentos">
           ${depoimentos.map((d) => `<li class="depo"><span class="depo__aspas" aria-hidden="true">“</span><p>“${d}”</p><span class="estrelas" aria-label="5 estrelas">★★★★★</span></li>`).join('')}
@@ -131,7 +131,7 @@ export const htmlInicio = () => `
     ${decor('inicio-cta')}
     <div class="conteiner">
       <h2 class="titulo-serif" data-revelar>Transforme um momento especial<em>em uma lembrança inesquecível.</em></h2>
-      <a class="botao botao--contorno botao--grande pulsa" data-revelar href="${linkWhats(`Olá, ${loja.nome}! Quero transformar um momento especial 💐`)}" target="_blank" rel="noopener">${icone('whatsapp')} Fale no WhatsApp ${icone('seta')}</a>
+      <a class="botao botao--contorno botao--grande pulsa" data-revelar href="${linkWhats(`Olá, ${loja.nome}! Tenho interesse em um site para minha floricultura.`)}" target="_blank" rel="noopener">${icone('whatsapp')} Fale no WhatsApp ${icone('seta')}</a>
     </div>
   </section>
 </main>

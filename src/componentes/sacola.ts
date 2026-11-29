@@ -33,9 +33,9 @@ export const htmlGavetaSacola = () => `
       ${campo("Cidade / região","regiao")}${campo("CEP","cep")}${campo("Endereço completo, número e complemento","endereco",true,"textarea")}${campo("Observações","observacao",false,"textarea")}
       <label>Pagamento preferido<select name="pagamento" style="${estiloCampo}"><option>Pix</option><option>Cartão (a confirmar)</option><option>Dinheiro (a confirmar)</option></select></label>
       <label><input type="checkbox" required> Estou ciente de que flores, cores e itens podem variar conforme estação e estoque.</label>
-      <label><input type="checkbox" required> Concordo em enviar estes dados à floricultura pelo WhatsApp para atendimento do pedido.</label>
-      <p>O frete e a disponibilidade serão confirmados pela loja. Nenhum pagamento é realizado neste site.</p>
-      <button class="botao botao--cheio botao--largo" type="submit">Solicitar pagamento pelo WhatsApp</button>
+      <label><input type="checkbox" required> Entendo que este é um demonstrativo da RNCWEB e utilizarei apenas dados fictícios nesta simulação.</label>
+      <p>Simulação de pedido: use dados fictícios. Nenhum produto será vendido, entregue ou cobrado.</p>
+      <button class="botao botao--cheio botao--largo" type="submit">Simular pedido pelo WhatsApp</button>
       <button type="button" class="botao-texto" data-voltar-pedido>Voltar à sacola</button>
     </form>
   </dialog>`
@@ -135,7 +135,7 @@ document.addEventListener('submit', (e) => {
   const v = (k: string) => String(dados.get(k) ?? '').trim() || 'Não informado'
   const id = Date.now().toString(36).toUpperCase()
   const mensagem = [
-    `Olá, ${loja.nome}! Quero fazer um pedido pelo site:`,
+    `Olá, ${loja.nome}! Quero testar o demonstrativo de pedido pelo site:`,
     `*Pedido #${id}*`, '',
     ...estado.carrinho.map(i => `• ${i.qtd}x ${i.nome} (${reais(i.preco*i.qtd)})${i.detalhes ? ' — '+i.detalhes : ''}`),
     `Produtos: ${reais(totalValor())}`, `Frete (${v('regiao')}): a confirmar`,
@@ -146,7 +146,7 @@ document.addEventListener('submit', (e) => {
     '*Entrega*', `${v('data').split('-').reverse().join('/')}, ${v('periodo')}`, '',
     '*Quem recebe*', `Nome: ${v('recebedor')}`, `Telefone: ${v('telefone')}`, '',
     '*Endereço*', `Região: ${v('regiao')}`, `CEP: ${v('cep')}`, v('endereco'), '',
-    `Observação: ${v('observacao')}`, '', 'Pode confirmar a disponibilidade, o frete e me passar os dados para o pagamento?'
+    `Observação: ${v('observacao')}`, '', 'Pedido demonstrativo — não realizar cobrança ou entrega.'
   ].join('\n')
   window.location.href = linkWhats(mensagem)
 })

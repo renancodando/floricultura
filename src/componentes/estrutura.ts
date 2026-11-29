@@ -9,7 +9,7 @@ export const marca = (classe = '') => `
     <span class="marca__texto"><strong>${loja.nome}</strong><small>${loja.segmento}</small></span>
   </a>`
 
-const whatsGeral = () => linkWhats(`Olá, ${loja.nome}! Gostaria de fazer um pedido 💐`)
+const whatsGeral = () => linkWhats(`Olá, ${loja.nome}! Gostaria de conhecer este modelo de site para floriculturas.`)
 
 const links = [
   ['inicio', '/', 'Início'], ['ocasioes', '/ocasioes', 'Ocasiões'], ['monte', '/#monte', 'Monte seu Buquê'],
@@ -41,14 +41,11 @@ export const htmlCabecalho = () => `
     <a class="botao botao--cheio" href="${whatsGeral()}" target="_blank" rel="noopener">${icone('whatsapp')} Fale no WhatsApp</a>
   </div>`
 
-const redes = () => `
-  <a href="${loja.redes.instagram}" target="_blank" rel="noopener" aria-label="Instagram">${icone('instagram')}</a>
-  <a href="${loja.redes.facebook}" target="_blank" rel="noopener" aria-label="Facebook">${icone('facebook')}</a>
-  <a href="${loja.redes.tiktok}" target="_blank" rel="noopener" aria-label="TikTok">${icone('tiktok')}</a>`
+const redes = () => `<a href="${whatsGeral()}" target="_blank" rel="noopener" aria-label="WhatsApp RNCWEB">${icone('whatsapp')}</a>`
 
 const navRodape = (extra = '') => `${links.map(([, href, txt]) => `<a href="${href}" data-link>${txt}</a>`).join('')}${extra}`
 const ano = new Date().getFullYear()
-const assinatura = `<p class="assinatura">Desenvolvido por <strong>${loja.desenvolvedor}</strong></p>`
+const assinatura = `<p class="assinatura">Site demonstrativo · Desenvolvido por <strong>${loja.desenvolvedor}</strong></p>`
 
 export function htmlRodape(variante: 'inicio' | 'vitrine' | 'catalogo') {
   if (variante === 'vitrine') {
@@ -59,7 +56,7 @@ export function htmlRodape(variante: 'inicio' | 'vitrine' | 'catalogo') {
         <div class="rodape__bloco"><h3>Fale conosco</h3>
           <a class="rodape__contato" href="${whatsGeral()}" target="_blank" rel="noopener">${icone('whatsapp')} ${loja.telefone}</a>
           <p class="rodape__contato">${icone('pino')} ${loja.cidade} – ${loja.uf}</p></div>
-        <div class="rodape__bloco"><h3>Redes sociais</h3><div class="redes">${redes()}</div></div>
+        <div class="rodape__bloco"><h3>Contato RNCWEB</h3><div class="redes">${redes()}</div><a class="rodape__contato" href="${whatsGeral()}" target="_blank" rel="noopener">${loja.telefone}</a></div>
       </div>
       ${assinatura}
     </footer>`
@@ -70,7 +67,7 @@ export function htmlRodape(variante: 'inicio' | 'vitrine' | 'catalogo') {
         ${marca()}
         <div class="rodape__bloco"><h3>Navegação</h3><nav class="rodape__linha">${navRodape()}</nav></div>
         <div class="rodape__bloco"><h3>Atendimento</h3><a class="rodape__contato" href="${whatsGeral()}" target="_blank" rel="noopener">${icone('whatsapp')} ${loja.telefone}</a></div>
-        <div class="rodape__bloco"><h3>Nos siga</h3><div class="redes">${redes()}</div></div>
+        <div class="rodape__bloco"><h3>Contato RNCWEB</h3><div class="redes">${redes()}</div><a class="rodape__contato" href="${whatsGeral()}" target="_blank" rel="noopener">${loja.telefone}</a></div>
       </div>
       <p class="rodape__copy"><span>© ${ano} ${loja.nome} ${loja.segmento}. Todos os direitos reservados.</span></p>
       ${assinatura}
@@ -80,7 +77,7 @@ export function htmlRodape(variante: 'inicio' | 'vitrine' | 'catalogo') {
     <div class="conteiner rodape__grade">
       ${marca()}
       <div class="rodape__bloco"><h3>Navegação</h3><nav class="rodape__linha">${navRodape()}</nav></div>
-      <div class="rodape__bloco"><h3>Redes sociais</h3><div class="redes">${redes()}</div></div>
+      <div class="rodape__bloco"><h3>Contato RNCWEB</h3><div class="redes">${redes()}</div><a class="rodape__contato" href="${whatsGeral()}" target="_blank" rel="noopener">${loja.telefone}</a></div>
     </div>
     ${assinatura}
   </footer>`
@@ -90,6 +87,6 @@ export const htmlDialogoPrivacidade = () => `
   <dialog class="dialogo dialogo--texto" id="privacidade" aria-labelledby="priv-titulo">
     <button class="dialogo__fechar" data-acao="fechar" aria-label="Fechar">${icone('fechar')}</button>
     <h2 id="priv-titulo" class="titulo-serif">Política de <em>Privacidade</em></h2>
-    <p>Usamos seus dados (nome, telefone e endereço) apenas para entregar o seu pedido e falar com você pelo WhatsApp. Nada é vendido ou compartilhado com terceiros.</p>
+    <p>Este site é demonstrativo. Use somente informações fictícias ao simular um pedido. O WhatsApp é direcionado à RNCWEB, desenvolvedora do modelo, e não a uma floricultura.</p>
     <p>A sacola e os favoritos ficam salvos só no seu navegador. Para pedir a exclusão de qualquer informação, é só chamar a gente no WhatsApp.</p>
   </dialog>`
