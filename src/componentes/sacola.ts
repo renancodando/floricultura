@@ -33,7 +33,7 @@ export const htmlGavetaSacola = () => `
       ${campo("Cidade / região","regiao")}${campo("CEP","cep")}${campo("Endereço completo, número e complemento","endereco",true,"textarea")}${campo("Observações","observacao",false,"textarea")}
       <label>Pagamento preferido<select name="pagamento" style="${estiloCampo}"><option>Pix</option><option>Cartão (a confirmar)</option><option>Dinheiro (a confirmar)</option></select></label>
       <label><input type="checkbox" required> Estou ciente de que flores, cores e itens podem variar conforme estação e estoque.</label>
-      <label><input type="checkbox" required> Entendo que este é um demonstrativo da RNCWEB e utilizarei apenas dados fictícios nesta simulação.</label>
+      <label><input type="checkbox" required> Entendo que este é um demonstrativo da Floricultura do Bairro e utilizarei apenas dados fictícios nesta simulação.</label>
       <p>Simulação de pedido: use dados fictícios. Nenhum produto será vendido, entregue ou cobrado.</p>
       <button class="botao botao--cheio botao--largo" type="submit">Simular pedido pelo WhatsApp</button>
       <button type="button" class="botao-texto" data-voltar-pedido>Voltar à sacola</button>
@@ -135,7 +135,7 @@ document.addEventListener('submit', (e) => {
   const v = (k: string) => String(dados.get(k) ?? '').trim() || 'Não informado'
   const id = Date.now().toString(36).toUpperCase()
   const mensagem = [
-    `Olá, ${loja.nome}! Quero testar o demonstrativo de pedido pelo site:`,
+    `Olá, ${loja.nome}! Gostaria de consultar este pedido e confirmar valores e disponibilidade:`,
     `*Pedido #${id}*`, '',
     ...estado.carrinho.map(i => `• ${i.qtd}x ${i.nome} (${reais(i.preco*i.qtd)})${i.detalhes ? ' — '+i.detalhes : ''}`),
     `Produtos: ${reais(totalValor())}`, `Frete (${v('regiao')}): a confirmar`,
