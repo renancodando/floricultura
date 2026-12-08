@@ -23,19 +23,19 @@ export const htmlGavetaSacola = () => `
       <div data-resumo-pedido></div>
       ${campo("Mensagem do cartão","cartao",false,"textarea")}
       <h3>Quem paga</h3>
-      ${campo("Nome","pagador")}${campo("WhatsApp","whatsapp",true,"tel")}${campo("CPF (opcional)","cpf",false)}
+      ${campo("Nome","pagador")}${campo("WhatsApp","whatsapp",true,"tel")}
       <h3>Entrega</h3>
       ${campo("Data","data",true,"date")}
       <label>Período<select name="periodo" required style="${estiloCampo}"><option>Manhã</option><option>Tarde</option><option>A combinar</option></select></label>
       <h3>Quem recebe</h3>
       ${campo("Nome","recebedor")}${campo("Telefone","telefone",true,"tel")}
       <h3>Endereço</h3>
-      ${campo("Cidade / região","regiao")}${campo("CEP","cep")}${campo("Endereço completo, número e complemento","endereco",true,"textarea")}${campo("Observações","observacao",false,"textarea")}
+      ${campo("Cidade / UF","regiao")}${campo("CEP","cep")}${campo("Bairro","bairro")}${campo("Referência / localização (link do Maps opcional)","localizacao",false)}${campo("Endereço completo, número e complemento","endereco",true,"textarea")}${campo("Observações","observacao",false,"textarea")}
       <label>Pagamento preferido<select name="pagamento" style="${estiloCampo}"><option>Pix</option><option>Cartão (a confirmar)</option><option>Dinheiro (a confirmar)</option></select></label>
       <label><input type="checkbox" required> Estou ciente de que flores, cores e itens podem variar conforme estação e estoque.</label>
-      <label><input type="checkbox" required> Entendo que este é um demonstrativo da Floricultura do Bairro e utilizarei apenas dados fictícios nesta simulação.</label>
-      <p>Simulação de pedido: use dados fictícios. Nenhum produto será vendido, entregue ou cobrado.</p>
-      <button class="botao botao--cheio botao--largo" type="submit">Simular pedido pelo WhatsApp</button>
+      <label><input type="checkbox" required> Entendo que os valores são ilustrativos e que estoque, entrega e pagamento serão confirmados com a loja.</label>
+      <p>Nenhuma cobrança é realizada pelo site. Confirme todos os valores com a loja antes de pagar.</p>
+      <button class="botao botao--cheio botao--largo" type="submit">Enviar pedido para confirmação</button>
       <button type="button" class="botao-texto" data-voltar-pedido>Voltar à sacola</button>
     </form>
   </dialog>`
@@ -142,11 +142,11 @@ document.addEventListener('submit', (e) => {
     '_Ciente: flores, cores e itens podem variar conforme a estação e o estoque._',
     `*Subtotal: ${reais(totalValor())} + frete a confirmar*`, `Pagamento: ${v('pagamento')}`, '',
     `Mensagem do cartão: "${v('cartao')}"`, '', '*Quem paga*',
-    `Nome: ${v('pagador')}`, `WhatsApp: ${v('whatsapp')}`, ...(dados.get('cpf') ? [`CPF: ${v('cpf')}`] : []), '',
+    `Nome: ${v('pagador')}`, `WhatsApp: ${v('whatsapp')}`, '',
     '*Entrega*', `${v('data').split('-').reverse().join('/')}, ${v('periodo')}`, '',
     '*Quem recebe*', `Nome: ${v('recebedor')}`, `Telefone: ${v('telefone')}`, '',
-    '*Endereço*', `Região: ${v('regiao')}`, `CEP: ${v('cep')}`, v('endereco'), '',
-    `Observação: ${v('observacao')}`, '', 'Pedido demonstrativo — não realizar cobrança ou entrega.'
+    '*Endereço*', `Cidade/UF: ${v('regiao')}`, `CEP: ${v('cep')}`, `Bairro: ${v('bairro')}`, `Endereço: ${v('endereco')}`, `Referência/localização: ${v('localizacao')}`, '',
+    `Observação: ${v('observacao')}`, '', 'Solicitação de pedido — confirmar estoque, frete, valor final e pagamento antes de qualquer cobrança.'
   ].join('\n')
   window.location.href = linkWhats(mensagem)
 })
