@@ -187,6 +187,6 @@ export function montadorParaSacola(origem: HTMLElement) {
 export function linkMontadorWhats() {
   m.mensagem = textoMensagem()
   guardar('florescer:montagem', m)
-  return linkWhats(`Olá, Floricultura do Bairro! Quero consultar um buquê personalizado 💐\n\n• ${resumo()}\n• Valor: ${reais(preco())}${m.mensagem ? `\n• Mensagem do cartão: “${m.mensagem}”` : ''}\n\nEntrega: a combinar. Confirme preço, estoque e frete, por favor.`)
+  return linkWhats(`Olá, RNCWEB! Quero consultar um buquê personalizado 💐\n\n• ${resumo()}\n• Valor: ${reais(preco())}${m.mensagem ? `\n• Mensagem do cartão: “${m.mensagem}”` : ''}\n\nEntrega: a combinar. Confirme preço, estoque e frete, por favor.`)
 }
 /* RNCWEB */

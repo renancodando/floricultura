@@ -100,7 +100,7 @@ export const htmlInicio = () => `
       <div class="historia__texto" data-revelar>
         <p class="selo-texto">Sobre a ${loja.nome}</p>
         <h2 class="titulo-serif">Flores perto de você</h2>
-        <p>Em Botucatu, a Floricultura do Bairro fica na Vila dos Lavradores. Conheça sugestões de flores e presentes para celebrar cada momento. Consulte opções, valores e entrega pelo WhatsApp.</p>
+        <p>A RNCWEB apresenta uma experiência demonstrativa de loja virtual. Conheça sugestões de flores e presentes para celebrar cada momento. Consulte opções, valores e entrega pelo WhatsApp.</p>
       </div>
       <ul class="historia__valores">
         ${[['selo', 'Qualidade e<br>cuidado'], ['folha', 'Beleza em<br>cada detalhe'], ['pessoas', 'Clientes<br>que confiam']]

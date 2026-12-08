@@ -1,14 +1,14 @@
 // RNCWEB · dados da loja num lugar só, troca aqui e o site inteiro acompanha
 export const loja = {
-  nome: 'Floricultura do Bairro',
+  nome: 'RNCWEB',
   segmento: 'Flores & presentes',
-  whatsapp: '5514997764117',
-  telefone: '(14) 99776-4117',
-  cidade: 'Botucatu',
-  uf: 'SP',
+  whatsapp: '5528992745086',
+  telefone: '(28) 99274-5086',
+  cidade: 'A combinar',
+  uf: 'ES',
   redes: {
-    instagram: 'https://www.instagram.com/floriculturadobairro/',
-    facebook: 'https://www.facebook.com/profile.php?id=61575494420565',
+    instagram: '',
+    facebook: '',
     tiktok: '',
   },
   // cidade -> taxa de entrega (0 = grátis)

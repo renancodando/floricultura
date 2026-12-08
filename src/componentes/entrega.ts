@@ -36,8 +36,8 @@ export function mascararCep(input: HTMLInputElement) {
       const lugar = esc([c.bairro, `${c.localidade}/${c.uf}`].filter(Boolean).join(', '))
       saida.innerHTML = taxa !== undefined
         ? `<p class="ok">${icone('confere')} Entregamos em <strong>${lugar}</strong>!<br>Taxa: <strong>${taxa ? reais(taxa) : 'grátis'}</strong> · entrega no mesmo dia para pedidos até 15h.</p>`
-        : `<p class="aviso">CEP localizado: <strong>${lugar}</strong>. Consulte prazo e taxa com a Floricultura do Bairro.</p>
-           <a class="botao botao--contorno" target="_blank" rel="noopener" href="${linkWhats(`Olá, Floricultura do Bairro! Gostaria de consultar entrega para o CEP ${d}, ${c.bairro}, ${c.localidade}/${c.uf}. Qual o prazo e a taxa?`)}">${icone('whatsapp')} Perguntar no WhatsApp</a>`
+        : `<p class="aviso">CEP localizado: <strong>${lugar}</strong>. Consulte prazo e taxa com a RNCWEB.</p>
+           <a class="botao botao--contorno" target="_blank" rel="noopener" href="${linkWhats(`Olá, RNCWEB! Gostaria de consultar entrega para o CEP ${d}, ${c.bairro}, ${c.localidade}/${c.uf}. Qual o prazo e a taxa?`)}">${icone('whatsapp')} Perguntar no WhatsApp</a>`
     })
     .catch((e) => { if (e.name !== 'AbortError') saida.innerHTML = `<p class="aviso">Sem conexão agora. Tenta de novo em instantes.</p>` })
 }
