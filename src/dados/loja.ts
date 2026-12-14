@@ -1,3 +1,4 @@
+import { dadosAdmin } from './admin'
 // RNCWEB · dados da loja num lugar só, troca aqui e o site inteiro acompanha
 export const loja = {
   nome: 'RNCWEB',
@@ -16,4 +17,5 @@ export const loja = {
   desenvolvedor: 'RNCWEB',
 }
 
+if(dadosAdmin){loja.nome=dadosAdmin.config.nome;loja.whatsapp=dadosAdmin.config.whatsapp;loja.telefone=dadosAdmin.config.whatsapp;}
 export type Loja = typeof loja

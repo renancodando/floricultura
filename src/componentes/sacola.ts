@@ -1,3 +1,4 @@
+import { dadosAdmin } from '../dados/admin'
 import { img } from '../dados/imagens'
 import { loja } from '../dados/loja'
 import { alterarQtd, estado, remover, totalItens, totalValor } from '../estado'
@@ -116,7 +117,7 @@ document.addEventListener('click', (e) => {
   if (el.closest('[data-finalizar]') && totalItens()) {
     const texto = [ 'Olá, RNCWEB! Quero solicitar um pedido demonstrativo.', ...estado.carrinho.map(i => i.qtd + ' × ' + i.nome + ' — ' + reais(i.preco * i.qtd) + (i.detalhes ? ' — ' + i.detalhes : '')), 'Subtotal: ' + reais(totalValor()) ].join('\n')
     const caminho = '/rnc-checkout.js'
-    import(/* @vite-ignore */ caminho).then(({ abrirCheckout }) => abrirCheckout({texto,telefone:loja.whatsapp,centavos:null,entrega:true,subtotalCentavos:Math.round(totalValor()*100),escolherRecebimento:true})).catch(() => alert('Não foi possível abrir o checkout. Tente novamente.'))
+    import(/* @vite-ignore */ caminho).then(({ abrirCheckout }) => abrirCheckout({texto,telefone:loja.whatsapp,centavos:typeof dadosAdmin?.config.freteCentavos==='number'?Math.round(totalValor()*100)+dadosAdmin.config.freteCentavos:null,entrega:true,subtotalCentavos:Math.round(totalValor()*100),freteCentavos:dadosAdmin?.config.freteCentavos,escolherRecebimento:true})).catch(() => alert('Não foi possível abrir o checkout. Tente novamente.'))
   }
   if (el.closest('[data-voltar-pedido]')) {
     $<HTMLDialogElement>('#checkout')?.close()

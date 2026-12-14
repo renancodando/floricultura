@@ -1,3 +1,4 @@
+import { porId } from './dados/produtos'
 import { guardar } from './util/util'
 
 export interface ItemCarrinho {
@@ -14,7 +15,7 @@ type Ouvinte = () => void
 const ouvintes = new Set<Ouvinte>()
 
 export const estado = {
-  carrinho: guardar<ItemCarrinho[]>('florescer:carrinho') ?? [],
+  carrinho: (guardar<ItemCarrinho[]>('florescer:carrinho') ?? []).flatMap(i=>{if(i.chave.startsWith('montado--'))return [i];const p=porId.get(i.chave);return p?[{...i,nome:p.nome,preco:p.preco,imagem:p.imagem,detalhes:p.descricao}]:[]}),
   favoritos: new Set<string>(guardar<string[]>('florescer:favoritos') ?? []),
 }
 

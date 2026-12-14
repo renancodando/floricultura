@@ -1,3 +1,5 @@
+import { dadosAdmin } from './admin'
+import { img } from './imagens'
 // RNCWEB
 export interface Produto {
   id: string
@@ -79,9 +81,10 @@ const tabela: Record<string, Linha[]> = {
 
 const normalizar = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, '-')
 
-export const produtos: Produto[] = Object.entries(tabela).flatMap(([ocasiao, linhas]) =>
+const originais: Produto[] = Object.entries(tabela).flatMap(([ocasiao, linhas]) =>
   linhas.map(([nome, descricao, preco, imagem]) => ({ id: `${ocasiao}--${normalizar(nome)}`, nome, descricao, preco, imagem, ocasiao })),
 )
 
+export const produtos: Produto[] = dadosAdmin ? dadosAdmin.produtos.filter(p=>p.ativo).map(p=>{ const imagem=p.foto?'admin-'+p.id:p.imagem; if(p.foto){img[imagem]=p.foto;img[imagem+'-1024']=p.foto;}return {id:p.id,nome:p.nome,descricao:p.descricao,preco:p.precos[0]!/100,imagem,ocasiao:p.categoria}; }) : originais
 export const porId = new Map(produtos.map((p) => [p.id, p]))
 export const daOcasiao = (slug: string) => (slug === 'todos' ? produtos : produtos.filter((p) => p.ocasiao === slug))
