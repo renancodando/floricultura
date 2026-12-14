@@ -114,12 +114,9 @@ function campo(label: string, nome: string, obrigatorio = true, tipo = 'text') {
 document.addEventListener('click', (e) => {
   const el = e.target as HTMLElement
   if (el.closest('[data-finalizar]') && totalItens()) {
-    $<HTMLDialogElement>('#sacola')?.close()
-    $('[data-resumo-pedido]')!.textContent = `Produtos: ${reais(totalValor())} · Frete a confirmar`
-    const data = $<HTMLInputElement>('#pedido-form [name="data"]')!
-    const hoje = new Date()
-    data.min = `${hoje.getFullYear()}-${String(hoje.getMonth()+1).padStart(2,'0')}-${String(hoje.getDate()).padStart(2,'0')}`
-    $<HTMLDialogElement>('#checkout')?.showModal()
+    const texto = [ 'Olá, RNCWEB! Quero solicitar um pedido demonstrativo.', ...estado.carrinho.map(i => i.qtd + ' × ' + i.nome + ' — ' + reais(i.preco * i.qtd) + (i.detalhes ? ' — ' + i.detalhes : '')), 'Subtotal: ' + reais(totalValor()) ].join('\n')
+    const caminho = '/rnc-checkout.js'
+    import(/* @vite-ignore */ caminho).then(({ abrirCheckout }) => abrirCheckout({texto,telefone:loja.whatsapp,centavos:null,entrega:true,subtotalCentavos:Math.round(totalValor()*100),escolherRecebimento:true})).catch(() => alert('Não foi possível abrir o checkout. Tente novamente.'))
   }
   if (el.closest('[data-voltar-pedido]')) {
     $<HTMLDialogElement>('#checkout')?.close()
